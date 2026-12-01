@@ -49,7 +49,7 @@ const gitSteps = [
   },
   {
     title: 'เพิ่มไฟล์เข้า staging',
-    detail: 'ใช้ `git add .` หรือ `git add src/pages/IndexPage.vue`',
+    detail: 'จากรากโปรเจกต์ ใช้ `git add frontend/src/pages/IndexPage.vue`',
   },
   {
     title: 'สร้าง commit พร้อมข้อความแบบ Conventional Commits',
@@ -57,26 +57,26 @@ const gitSteps = [
   },
   {
     title: 'push ขึ้น GitHub',
-    detail: 'ใช้ `git push origin feature/quasar-demo` แล้วเปิด Pull Request',
+    detail: 'ใช้ `git push -u origin feature/quasar-demo` แล้วเปิด Pull Request',
   },
 ]
 
 const dockerItems = [
   {
     title: 'Image',
-    detail: 'แม่พิมพ์ของ container สร้างจาก Dockerfile เช่น image สำหรับ Quasar SPA',
+    detail: 'แม่พิมพ์ของ container สร้างจาก Dockerfile เช่น image ที่รวม Quasar SPA กับ Nginx',
   },
   {
     title: 'Container',
-    detail: 'instance ของ image ที่กำลังรัน เช่น container ที่รัน Nginx เสิร์ฟไฟล์ของ Quasar',
+    detail: 'อินสแตนซ์ของ image ที่กำลังรัน เช่น container ที่รัน Nginx เสิร์ฟไฟล์ของ Quasar',
   },
   {
     title: 'Volume',
-    detail: 'ใช้เก็บข้อมูลถาวร เช่น log / ไฟล์ upload (frontend อาจไม่ใช้มากเท่า backend)',
+    detail: 'ใช้เก็บข้อมูลถาวรแยกจากวงจรชีวิตของ container เช่น log หรือไฟล์อัปโหลดของ backend',
   },
   {
     title: 'Network',
-    detail: 'เชื่อม container ระหว่างกัน เช่น frontend คุยกับ backend ผ่าน network ของ Docker',
+    detail: 'เชื่อม container และบริการใน Docker ให้ติดต่อกันได้ เช่น Nginx ส่งต่อคำขอไปยัง Express',
   },
 ]
 </script>
