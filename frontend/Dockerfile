@@ -18,6 +18,9 @@ FROM nginx:1.27-alpine
 # Copy build artifacts จาก stage 1
 COPY --from=builder /app/dist/spa/ /usr/share/nginx/html
 
+# Configure Nginx to serve the SPA and proxy API requests
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
 # Expose port
 EXPOSE 80
 
