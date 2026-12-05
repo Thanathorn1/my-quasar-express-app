@@ -3,13 +3,11 @@ FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-# Copy source code และ package files ทั้งหมด
+# Copy source code, package files และ Quasar config สำหรับ postinstall
 COPY . .
 
-# Install dependencies ทั้งหมดพร้อม vite ในครั้งเดียว
-RUN npm install --legacy-peer-deps --ignore-scripts && \
-    npm install vite --save-dev --legacy-peer-deps --ignore-scripts && \
-    npx quasar prepare
+# Install dependencies ตาม lockfile และเตรียม Quasar ผ่าน postinstall
+RUN npm ci
 
 # Build Quasar (สำหรับ SPA)
 RUN npm run build
@@ -18,7 +16,7 @@ RUN npm run build
 FROM nginx:1.27-alpine
 
 # Copy build artifacts จาก stage 1
-COPY --from=builder /app/dist/spa /usr/share/nginx/html
+COPY --from=builder /app/dist/spa/ /usr/share/nginx/html
 
 # Expose port
 EXPOSE 80
