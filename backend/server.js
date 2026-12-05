@@ -4,8 +4,8 @@ const path = require('node:path')
 
 const app = express()
 const port = Number(process.env.PORT ?? 3000)
-const studentName = process.env.STUDENT_NAME || '[ชื่อ-นามสกุล]'
-const studentId = process.env.STUDENT_ID || '[รหัสนักศึกษา]'
+const studentName = process.env.STUDENT_NAME || 'Thanathorn Chamtor'
+const studentId = process.env.STUDENT_ID || '6704101332'
 const logsDir = path.join(__dirname, 'logs')
 const accessLog = path.join(logsDir, 'access.log')
 
