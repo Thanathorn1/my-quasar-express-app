@@ -21,13 +21,27 @@
       </q-card-section>
     </q-card>
 
-    <q-card>
+    <q-card class="q-mb-md">
       <q-card-section>
         <div class="text-h6">Docker Concepts (สรุปสั้น ๆ)</div>
         <q-list bordered separator class="q-mt-sm">
           <q-item v-for="(item, index) in dockerItems" :key="index">
             <q-item-section>
               <q-item-label>{{ item.title }}</q-item-label>
+              <q-item-label caption>{{ item.detail }}</q-item-label>
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </q-card-section>
+    </q-card>
+
+    <q-card>
+      <q-card-section>
+        <div class="text-h6">Docker Quick Reference</div>
+        <q-list bordered separator class="q-mt-sm">
+          <q-item v-for="item in dockerCommands" :key="item.command">
+            <q-item-section>
+              <q-item-label><code>{{ item.command }}</code></q-item-label>
               <q-item-label caption>{{ item.detail }}</q-item-label>
             </q-item-section>
           </q-item>
@@ -77,6 +91,37 @@ const dockerItems = [
   {
     title: 'Network',
     detail: 'เชื่อม container และบริการใน Docker ให้ติดต่อกันได้ เช่น Nginx ส่งต่อคำขอไปยัง Express',
+  },
+]
+
+const dockerCommands = [
+  {
+    command: 'docker build -t my-quasar-frontend:latest -f frontend/Dockerfile ./frontend',
+    detail: 'ใช้สร้าง image ใหม่หลังแก้โค้ดหรือ Dockerfile โดยรันจากรากโปรเจกต์',
+  },
+  {
+    command: 'docker run -d --name my-quasar-frontend-container -p 8080:80 my-quasar-frontend:latest',
+    detail: 'ใช้เริ่ม container จาก image และเปิดหน้าเว็บผ่านพอร์ต 8080 บนเครื่อง',
+  },
+  {
+    command: 'docker ps --filter name=my-quasar-frontend-container',
+    detail: 'ใช้ตรวจว่า container กำลังทำงานอยู่หรือไม่',
+  },
+  {
+    command: 'docker compose config',
+    detail: 'ใช้ตรวจ syntax และการตั้งค่า Compose ก่อนเริ่มบริการ',
+  },
+  {
+    command: 'docker compose up -d --build',
+    detail: 'ใช้ build image และเริ่มทุกบริการที่ประกาศไว้ใน Compose',
+  },
+  {
+    command: 'docker compose logs -f api',
+    detail: 'ใช้ติดตาม log ของบริการ api ขณะตรวจสอบปัญหา',
+  },
+  {
+    command: 'docker compose stop api',
+    detail: 'ใช้หยุดเฉพาะบริการ api โดยไม่เอา container ออก',
   },
 ]
 </script>
